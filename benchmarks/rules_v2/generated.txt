@@ -1,0 +1,9 @@
+*** ALL DATA IS SYNTHETIC ***
+Generated scenarios, seeds [8001, 8002, 8003, 8004, 8005], pooled
+dataset           rules  planted  found  false  precision  recall     F1
+returns           v1        1225   1000    364      73.3%   81.6%  77.2%
+returns           v2        1225   1204     41      96.7%   98.3%  97.5%
+empty_invoices    v1        1100   1087     36      96.8%   98.8%  97.8%
+empty_invoices    v2        1100   1100     12      98.9%  100.0%  99.5%
+grace_period      v1        1075   1075    112      90.6%  100.0%  95.0%
+grace_period      v2        1075   1075     12      98.9%  100.0%  99.4%

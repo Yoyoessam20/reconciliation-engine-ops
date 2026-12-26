@@ -418,7 +418,7 @@ def write_database(data, path):
            ((p["number"], l["line_number"], l["sku"], l["quantity"], l["price"])
             for p in orders for l in p["lines"]))
     insert("wh_movements",
-           ((m["movement_id"], m["branch"], m["date"].isoformat(), "receipt", m["sku"],
+           ((m["movement_id"], m["branch"], m["date"].isoformat(), m.get("type", "receipt"), m["sku"],
              m["quantity"], m["po_reference"]) for m in data.movements))
     insert("ap_invoices",
            ((i["invoice_id"], i["number"], i["supplier"][0], i["branch"], i["date"].isoformat(),

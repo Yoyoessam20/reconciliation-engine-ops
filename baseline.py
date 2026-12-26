@@ -16,6 +16,7 @@ from pathlib import Path
 import evaluate
 import generate_data as gen
 import reconcile
+import runs
 
 HERE = Path(__file__).parent
 FROZEN = HERE / "benchmarks" / "v1"
@@ -25,17 +26,8 @@ SOURCES = ["schema.sql", "generate_data.py", "reconcile.py", "evaluate.py"]
 
 def input_hash(database):
     """Hash table contents, not file bytes, which vary between identical databases."""
-    digest = hashlib.sha256()
     with contextlib.closing(sqlite3.connect(database)) as db:
-        tables = [r[0] for r in db.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")]
-        for table in tables:
-            columns = len(db.execute(f"PRAGMA table_info({table})").fetchall())
-            order = ",".join(str(n) for n in range(1, columns + 1))
-            digest.update(table.encode())
-            for row in db.execute(f"SELECT * FROM {table} ORDER BY {order}"):
-                digest.update(repr(row).encode())
-    return digest.hexdigest()
+        return runs.table_hash(db)
 
 
 def file_hash(path):

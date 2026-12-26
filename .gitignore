@@ -1,6 +1,9 @@
 # Generated outputs: rebuild with the scripts
 data/
 
+# Run and case history: local, not in Git, back it up yourself
+state/
+
 # Local databases
 *.db
 *.db-journal

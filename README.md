@@ -42,6 +42,26 @@ On synthetic holdout data with instalments, precision is 28.3% under version 1 a
 
 The nine differing expectations in `test_scenarios.py` are **proposed review cases, not frozen production rules**. Version 2 addresses four of them.
 
+## Runs and cases
+
+`ops.py` records each run and turns findings into cases in `state/ops.db`. It is separate from `recon.db`, so regenerating data never touches history. It uses rules v1 unless you pass `--rules v2`.
+
+```
+python ops.py run
+python ops.py runs
+python ops.py cases --status OPEN
+python ops.py show CASE-000001
+python ops.py status CASE-000001 INVESTIGATING --note "asked the supplier"
+python ops.py note CASE-000001 "credit note promised"
+```
+
+- A case goes `OPEN` to `INVESTIGATING` to `RESOLVED` or `FALSE_POSITIVE`. Reopening needs a note. Nothing closes by itself.
+- A Case ID follows the record's business fields, not its row number. If those fields change, a new case is opened.
+- Run findings and case events are append-only, enforced by database triggers. This stops accidental edits, not someone with access to the file.
+- A run that raises an error is stored as `FAILED` with its details. A run whose process is killed stays `RUNNING`.
+- `state/` is not in Git. Back it up yourself.
+- The `rejected_records` table exists but stays empty until input validation is built.
+
 ## Design
 
 The four source systems (`proc_`, `wh_`, `ap_`, `bank_`) share no foreign keys. Records link through codes and typed reference text. About 14% of correct references are mistyped or blank, so a messy link alone is not an anomaly.
@@ -120,6 +140,9 @@ Precision is not split by difficulty, because a false alarm has no tier.
 - **Greedy matching.** An early wrong link is never revisited.
 - **False alarms not yet traced.** All are `quantity_overbilled`; the cause is unconfirmed.
 - **Small scale.** Tested on about 3,000 orders per dataset.
+- **Instalments without reliable references (rules v2).** They are not added up and still raise false alarms. See `docs/evaluation_log.md`.
+- **Credit notes are a temporary assumption (rules v2).** There is no credit-note table: an invoice whose line quantities are all negative is treated as one, linked to its order by reference. A credit note with a missing or mistyped reference is flagged. Credited prices are not checked.
+- **Some holdout data is no longer unseen.** See `docs/evaluation_log.md`.
 
 ## Interview summary
 
