@@ -24,10 +24,10 @@ def key(row):
     return row["anomaly_type"], row["table_name"], str(row["record_id"])
 
 
-def run_seed(seed):
+def run_seed(seed, generator=gen.Generator):
     """Return (ground-truth rows, engine findings) for a freshly generated dataset."""
     with tempfile.TemporaryDirectory() as folder:
-        data = gen.Generator(seed).run()
+        data = generator(seed).run()
         database, truth_file = Path(folder) / "recon.db", Path(folder) / "truth.csv"
         gen.write_database(data, database)
         gen.write_ground_truth(data, truth_file)
