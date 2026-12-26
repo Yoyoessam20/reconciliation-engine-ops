@@ -1,0 +1,203 @@
+anomaly_type,table_name,record_id,related_record_id,matched_by,detail
+duplicate_invoice,ap_invoices,96,20,,identical lines billed twice
+duplicate_invoice,ap_invoices,350,341,,identical lines billed twice
+duplicate_invoice,ap_invoices,541,525,,identical lines billed twice
+duplicate_invoice,ap_invoices,560,537,,identical lines billed twice
+duplicate_invoice,ap_invoices,757,688,,identical lines billed twice
+duplicate_invoice,ap_invoices,806,718,,identical lines billed twice
+duplicate_invoice,ap_invoices,948,945,,identical lines billed twice
+duplicate_invoice,ap_invoices,1005,956,,identical lines billed twice
+duplicate_invoice,ap_invoices,1384,1380,,identical lines billed twice
+duplicate_invoice,ap_invoices,1443,1442,,identical lines billed twice
+duplicate_invoice,ap_invoices,1611,1607,,identical lines billed twice
+duplicate_invoice,ap_invoices,1827,1763,,identical lines billed twice
+duplicate_invoice,ap_invoices,1900,1869,,identical lines billed twice
+duplicate_invoice,ap_invoices,1960,1880,,identical lines billed twice
+duplicate_invoice,ap_invoices,2055,2051,,identical lines billed twice
+duplicate_invoice,ap_invoices,2117,2069,,identical lines billed twice
+duplicate_invoice,ap_invoices,2260,2235,,identical lines billed twice
+duplicate_invoice,ap_invoices,2477,2385,,identical lines billed twice
+duplicate_invoice,ap_invoices,2584,2583,,identical lines billed twice
+duplicate_invoice,ap_invoices,2996,2986,,identical lines billed twice
+invoice_total_error,ap_invoices,84,,,"printed 2070288, lines add to 1727125"
+invoice_total_error,ap_invoices,258,,,"printed 803493, lines add to 803436"
+invoice_total_error,ap_invoices,468,,,"printed 2746213, lines add to 2383199"
+invoice_total_error,ap_invoices,807,,,"printed 3838919, lines add to 3838858"
+invoice_total_error,ap_invoices,1372,,,"printed 2159615, lines add to 1750671"
+invoice_total_error,ap_invoices,1496,,,"printed 2199080, lines add to 2198984"
+invoice_total_error,ap_invoices,1509,,,"printed 666750, lines add to 584528"
+invoice_total_error,ap_invoices,1759,,,"printed 2103920, lines add to 1910854"
+invoice_total_error,ap_invoices,1828,,,"printed 4862034, lines add to 3817322"
+invoice_total_error,ap_invoices,1830,,,"printed 1815044, lines add to 1467072"
+invoice_total_error,ap_invoices,1850,,,"printed 1622036, lines add to 1621943"
+invoice_total_error,ap_invoices,1870,,,"printed 3879500, lines add to 3046357"
+invoice_total_error,ap_invoices,1890,,,"printed 3731966, lines add to 3208596"
+invoice_total_error,ap_invoices,1975,,,"printed 3273739, lines add to 3273640"
+invoice_total_error,ap_invoices,2194,,,"printed 2195677, lines add to 1796613"
+invoice_total_error,ap_invoices,2459,,,"printed 956022, lines add to 855589"
+invoice_total_error,ap_invoices,2596,,,"printed 1525918, lines add to 1525864"
+invoice_total_error,ap_invoices,2691,,,"printed 4128916, lines add to 4128910"
+invoice_total_error,ap_invoices,2857,,,"printed 41644, lines add to 35490"
+invoice_total_error,ap_invoices,2895,,,"printed 2442849, lines add to 1939536"
+invoice_without_po,ap_invoices,2554,,,no matching order
+invoice_without_po,ap_invoices,2195,,,no matching order
+invoice_without_po,ap_invoices,2592,,,no matching order
+invoice_without_po,ap_invoices,95,,,no matching order
+invoice_without_po,ap_invoices,2413,,,no matching order
+invoice_without_po,ap_invoices,1833,,,no matching order
+invoice_without_po,ap_invoices,1416,,,no matching order
+invoice_without_po,ap_invoices,2721,,,no matching order
+invoice_without_po,ap_invoices,1373,,,no matching order
+invoice_without_po,ap_invoices,1988,,,no matching order
+invoice_without_po,ap_invoices,2861,,,no matching order
+invoice_without_po,ap_invoices,1742,,,no matching order
+invoice_without_po,ap_invoices,687,,,no matching order
+invoice_without_po,ap_invoices,2735,,,no matching order
+invoice_without_po,ap_invoices,2791,,,no matching order
+invoice_without_po,ap_invoices,1530,,,no matching order
+invoice_without_po,ap_invoices,66,,,no matching order
+invoice_without_po,ap_invoices,81,,,no matching order
+invoice_without_po,ap_invoices,779,,,no matching order
+invoice_without_po,ap_invoices,1395,,,no matching order
+price_overcharge,ap_invoices,45,,cleaned_reference,unit price above order
+price_overcharge,ap_invoices,153,,exact_reference,unit price above order
+price_overcharge,ap_invoices,318,,exact_reference,unit price above order
+price_overcharge,ap_invoices,363,,exact_reference,unit price above order
+price_overcharge,ap_invoices,398,,exact_reference,unit price above order
+price_overcharge,ap_invoices,611,,exact_reference,unit price above order
+price_overcharge,ap_invoices,883,,exact_reference,unit price above order
+price_overcharge,ap_invoices,1130,,exact_reference,unit price above order
+price_overcharge,ap_invoices,1134,,cleaned_reference,unit price above order
+price_overcharge,ap_invoices,1182,,exact_reference,unit price above order
+price_overcharge,ap_invoices,1290,,same_items_and_quantities,unit price above order
+price_overcharge,ap_invoices,1305,,same_items_and_quantities,unit price above order
+price_overcharge,ap_invoices,1636,,exact_reference,unit price above order
+price_overcharge,ap_invoices,1889,,cleaned_reference,unit price above order
+price_overcharge,ap_invoices,2402,,exact_reference,unit price above order
+price_overcharge,ap_invoices,2751,,exact_reference,unit price above order
+price_overcharge,ap_invoices,2786,,exact_reference,unit price above order
+price_overcharge,ap_invoices,2913,,exact_reference,unit price above order
+price_overcharge,ap_invoices,2962,,exact_reference,unit price above order
+price_overcharge,ap_invoices,3026,,exact_reference,unit price above order
+quantity_overbilled,ap_invoices,56,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,238,,exact_reference,billed more than received
+billed_not_received,ap_invoices,252,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,330,,same_items_and_quantities,billed more than received
+quantity_overbilled,ap_invoices,355,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,405,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,488,,same_items_and_quantities,billed more than received
+quantity_overbilled,ap_invoices,519,,exact_reference,billed more than received
+billed_not_received,ap_invoices,550,,exact_reference,billed more than received
+billed_not_received,ap_invoices,670,,exact_reference,billed more than received
+billed_not_received,ap_invoices,673,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,721,,same_items_and_quantities,billed more than received
+billed_not_received,ap_invoices,865,,exact_reference,billed more than received
+billed_not_received,ap_invoices,906,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,958,,cleaned_reference,billed more than received
+billed_not_received,ap_invoices,963,,cleaned_reference,billed more than received
+billed_not_received,ap_invoices,1016,,same_items_and_quantities,billed more than received
+billed_not_received,ap_invoices,1080,,same_items_and_quantities,billed more than received
+billed_not_received,ap_invoices,1086,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1107,,exact_reference,billed more than received
+billed_not_received,ap_invoices,1276,,exact_reference,billed more than received
+billed_not_received,ap_invoices,1336,,exact_reference,billed more than received
+billed_not_received,ap_invoices,1357,,cleaned_reference,billed more than received
+quantity_overbilled,ap_invoices,1548,,exact_reference,billed more than received
+billed_not_received,ap_invoices,1579,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1627,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1684,,exact_reference,billed more than received
+billed_not_received,ap_invoices,1755,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1895,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1940,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,1993,,exact_reference,billed more than received
+billed_not_received,ap_invoices,2087,,exact_reference,billed more than received
+billed_not_received,ap_invoices,2125,,cleaned_reference,billed more than received
+billed_not_received,ap_invoices,2138,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2151,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2296,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2327,,same_items_and_quantities,billed more than received
+billed_not_received,ap_invoices,2395,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2538,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2651,,exact_reference,billed more than received
+quantity_overbilled,ap_invoices,2797,,exact_reference,billed more than received
+billed_not_received,ap_invoices,2940,,exact_reference,billed more than received
+received_not_billed,proc_purchase_orders,PO-000173,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-000508,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-000585,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-000570,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-000880,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-000948,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001166,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001513,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001728,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001806,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001826,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001845,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-001914,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002074,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002425,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002542,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002678,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002686,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002711,,,"goods received, never invoiced"
+received_not_billed,proc_purchase_orders,PO-002951,,,"goods received, never invoiced"
+duplicate_payment,bank_payments,1417,1398,,invoice already paid
+duplicate_payment,bank_payments,1592,1552,,invoice already paid
+duplicate_payment,bank_payments,1906,1601,,invoice already paid
+duplicate_payment,bank_payments,2061,1927,,invoice already paid
+duplicate_payment,bank_payments,2405,2386,,invoice already paid
+duplicate_payment,bank_payments,1059,1028,,invoice already paid
+duplicate_payment,bank_payments,2090,1866,,invoice already paid
+duplicate_payment,bank_payments,2351,2313,,invoice already paid
+duplicate_payment,bank_payments,968,789,,invoice already paid
+duplicate_payment,bank_payments,2171,1960,,invoice already paid
+duplicate_payment,bank_payments,2807,2804,,invoice already paid
+duplicate_payment,bank_payments,766,753,,invoice already paid
+duplicate_payment,bank_payments,1119,834,,invoice already paid
+duplicate_payment,bank_payments,2301,2173,,invoice already paid
+duplicate_payment,bank_payments,1075,1018,,invoice already paid
+duplicate_payment,bank_payments,1852,1551,,invoice already paid
+duplicate_payment,bank_payments,1761,1578,,invoice already paid
+duplicate_payment,bank_payments,1807,1684,,invoice already paid
+duplicate_payment,bank_payments,1720,1392,,invoice already paid
+duplicate_payment,bank_payments,2501,2360,,invoice already paid
+payment_amount_mismatch,bank_payments,1537,1716,reference_only,"paid 38354, invoiced 38490"
+payment_amount_mismatch,bank_payments,231,344,reference_only,"paid 412341, invoiced 412176"
+payment_amount_mismatch,bank_payments,1600,1457,reference_only,"paid 351008, invoiced 350730"
+payment_amount_mismatch,bank_payments,999,1045,reference_only,"paid 1368209, invoiced 1367891"
+payment_amount_mismatch,bank_payments,2496,2588,reference_only,"paid 2952881, invoiced 2952504"
+payment_amount_mismatch,bank_payments,1974,1800,reference_only,"paid 1704531, invoiced 1704937"
+payment_amount_mismatch,bank_payments,2383,2530,reference_only,"paid 3906412, invoiced 3906003"
+payment_amount_mismatch,bank_payments,7,10,reference_only,"paid 1589651, invoiced 1791530"
+payment_amount_mismatch,bank_payments,1383,1570,reference_only,"paid 2020499, invoiced 2333154"
+payment_amount_mismatch,bank_payments,953,1070,reference_only,"paid 1441184, invoiced 999930"
+payment_amount_mismatch,bank_payments,2222,2026,reference_only,"paid 1849988, invoiced 1293134"
+payment_amount_mismatch,bank_payments,1323,1202,reference_only,"paid 2102482, invoiced 2747905"
+payment_amount_mismatch,bank_payments,2086,2053,reference_only,"paid 3526219, invoiced 4327945"
+payment_amount_mismatch,bank_payments,1978,1911,reference_only,"paid 3008215, invoiced 2198261"
+payment_amount_mismatch,bank_payments,825,975,reference_only,"paid 7194238, invoiced 8259880"
+payment_amount_mismatch,bank_payments,967,1127,close_amount_and_date,"paid 319171, invoiced 319976"
+payment_amount_mismatch,bank_payments,711,866,close_amount_and_date,"paid 1240037, invoiced 1238688"
+payment_amount_mismatch,bank_payments,1722,1545,close_amount_and_date,"paid 2887300, invoiced 2885024"
+payment_amount_mismatch,bank_payments,922,1075,close_amount_and_date,"paid 636711, invoiced 639069"
+payment_amount_mismatch,bank_payments,2187,2291,close_amount_and_date,"paid 4460843, invoiced 4464878"
+payment_without_invoice,bank_payments,31,,,no invoice fits
+payment_without_invoice,bank_payments,94,,,no invoice fits
+payment_without_invoice,bank_payments,99,,,no invoice fits
+payment_without_invoice,bank_payments,153,,,no invoice fits
+payment_without_invoice,bank_payments,207,,,no invoice fits
+payment_without_invoice,bank_payments,208,,,no invoice fits
+payment_without_invoice,bank_payments,233,,,no invoice fits
+payment_without_invoice,bank_payments,805,,,no invoice fits
+payment_without_invoice,bank_payments,1205,,,no invoice fits
+payment_without_invoice,bank_payments,1206,,,no invoice fits
+payment_without_invoice,bank_payments,1231,,,no invoice fits
+payment_without_invoice,bank_payments,1279,,,no invoice fits
+payment_without_invoice,bank_payments,1289,,,no invoice fits
+payment_without_invoice,bank_payments,1396,,,no invoice fits
+payment_without_invoice,bank_payments,1506,,,no invoice fits
+payment_without_invoice,bank_payments,2131,,,no invoice fits
+payment_without_invoice,bank_payments,2199,,,no invoice fits
+payment_without_invoice,bank_payments,2288,,,no invoice fits
+payment_without_invoice,bank_payments,2477,,,no invoice fits
+payment_without_invoice,bank_payments,2557,,,no invoice fits

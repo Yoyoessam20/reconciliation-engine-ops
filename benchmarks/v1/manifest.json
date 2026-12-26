@@ -1,0 +1,18 @@
+{
+  "data": "SYNTHETIC",
+  "rules_version": 1,
+  "input_hash": "fc4b40aaa87a32e47a80bd740d0007ab6f37fc22601442db843bb6496cb27b8e",
+  "outputs": {
+    "findings.csv": "48c917dacb88f3d0b558e18df2c3e12e978fc38767a524d501946d473f8bdb42",
+    "ground_truth.csv": "6907c79915e6ed92e551401e0106ca53627f474c8cb206c8b708a90dcad716a9",
+    "evaluation.txt": "b30ccb569c368e9b008ca526e1d490c13ce27fbd89f5a875c20f8d2248075e5e"
+  },
+  "sources": {
+    "schema.sql": "3291aa721f10bd21a0d826a902f7067ac5c9e50b90b95adc91fb53baa1813ddd",
+    "generate_data.py": "ef387d7cca1d9996314dfd0476c8f3d14a441677e6be44cba30300d343558135",
+    "reconcile.py": "03e00b5befad6914cc778348fd93a06645ba2aec4d4d92eea4cb9978de32b707",
+    "evaluate.py": "b04da4e9fe3d2cbd7fc3f94297c6e839eb048ea5b2cc28cd98dfefd1c793bedf"
+  },
+  "python": "3.14.11",
+  "sqlite": "3.50.4"
+}

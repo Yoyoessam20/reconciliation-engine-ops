@@ -1,0 +1,37 @@
+*** ALL DATA IS SYNTHETIC ***
+
+DEVELOPMENT seed 42 (optimistic)
+type                       planted  found  false  precision  recall     F1
+billed_not_received             20     20      0     100.0%  100.0% 100.0%
+duplicate_invoice               20     20      0     100.0%  100.0% 100.0%
+duplicate_payment               20     20      0     100.0%  100.0% 100.0%
+invoice_total_error             20     20      0     100.0%  100.0% 100.0%
+invoice_without_po              20     20      0     100.0%  100.0% 100.0%
+payment_amount_mismatch         20     20      0     100.0%  100.0% 100.0%
+payment_without_invoice         20     20      0     100.0%  100.0% 100.0%
+price_overcharge                20     20      0     100.0%  100.0% 100.0%
+quantity_overbilled             20     20      2      90.9%  100.0%  95.2%
+received_not_billed             20     20      0     100.0%  100.0% 100.0%
+ALL                            200    200      2      99.0%  100.0%  99.5%
+
+recall, obvious     80/80    100.0%
+recall, subtle      70/70    100.0%
+recall, hidden      50/50    100.0%
+
+CHECK seeds [101, 202, 303, 404, 505], pooled
+type                       planted  found  false  precision  recall     F1
+billed_not_received            100     99      0     100.0%   99.0%  99.5%
+duplicate_invoice              100    100      0     100.0%  100.0% 100.0%
+duplicate_payment              100    100      0     100.0%  100.0% 100.0%
+invoice_total_error            100    100      0     100.0%  100.0% 100.0%
+invoice_without_po             100    100      0     100.0%  100.0% 100.0%
+payment_amount_mismatch        100    100      0     100.0%  100.0% 100.0%
+payment_without_invoice        100    100      0     100.0%  100.0% 100.0%
+price_overcharge               100    100      0     100.0%  100.0% 100.0%
+quantity_overbilled            100    100     10      90.9%  100.0%  95.2%
+received_not_billed            100    100      0     100.0%  100.0% 100.0%
+ALL                           1000    999     10      99.0%   99.9%  99.5%
+
+recall, obvious    400/400   100.0%
+recall, subtle     350/350   100.0%
+recall, hidden     249/250    99.6%
