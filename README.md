@@ -24,6 +24,24 @@ python -m unittest test_generator test_reconcile test_evaluate -v
 
 Output goes to `data/`: `recon.db`, `ground_truth.csv`, `findings.csv` and `evaluation.txt`. The engine never reads the ground truth.
 
+## Rules versions
+
+`reconcile.py` is version 1 and is still the default pipeline. `rules_v2.py` adds four approved changes and runs beside it:
+
+- Invoices with no lines are flagged.
+- Returned goods reduce what was received, unless a credit note (negative invoice lines) covers them.
+- Unbilled goods are reported only when the delivery is more than 14 days old (`GRACE_DAYS`).
+- Instalments are added up before judging duplicates or wrong amounts.
+
+```
+python compare_rules.py
+python -m unittest discover
+```
+
+On synthetic holdout data with instalments, precision is 28.3% under version 1 and 80.4% under version 2. The other profiles are unchanged. Version 1 results are frozen in `benchmarks/v1/` (Git tag `baseline-v1`).
+
+The nine differing expectations in `test_scenarios.py` are **proposed review cases, not frozen production rules**. Version 2 addresses four of them.
+
 ## Design
 
 The four source systems (`proc_`, `wh_`, `ap_`, `bank_`) share no foreign keys. Records link through codes and typed reference text. About 14% of correct references are mistyped or blank, so a messy link alone is not an anomaly.

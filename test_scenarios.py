@@ -3,6 +3,9 @@
 Each case states what a finance user would expect (PROPOSED, not yet approved as
 a rule) and what rules version 1 really does. The test pins version 1 behaviour,
 so no rule can change unnoticed. A case where the two differ is a known gap.
+
+IMPORTANT: the 9 differing expectations are PROPOSED REVIEW CASES, not frozen
+production rules. Rules version 2 addresses four of them (see test_rules_v2.py).
 """
 import unittest
 
