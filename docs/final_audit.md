@@ -67,4 +67,4 @@ These are not losses and are not meant to be added together.
 - The synthetic generator uses rounding of decimal factors to create prices. Matching and exports use integer cents.
 
 **Delivery**
-- The work is on `main`, pushed to a private GitHub repository with the `baseline-v1` tag.
+- The work is on `main`, pushed to GitHub with the `baseline-v1` tag.
