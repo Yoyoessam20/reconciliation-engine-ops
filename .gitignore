@@ -1,0 +1,20 @@
+# Generated outputs: rebuild with the scripts
+data/
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+
+# Python and temp files
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+*.log
+~$*
+
+# Secrets
+.env
+
+# powerbi/*.csv is kept on purpose: small, synthetic, and needed for the dashboard

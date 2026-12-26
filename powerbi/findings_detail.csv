@@ -1,0 +1,203 @@
+finding_id,branch,anomaly_type,tier,reason_code,reason,table_name,record_id,matched_by,amount_diff,data_origin
+F001,BR02,duplicate_invoice,hidden,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,96,,33960.22,SYNTHETIC
+F002,BR03,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,350,,9854.53,SYNTHETIC
+F003,BR05,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,541,,28313.09,SYNTHETIC
+F004,BR04,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,560,,66641.17,SYNTHETIC
+F005,BR05,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,757,,22955.87,SYNTHETIC
+F006,BR05,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,806,,13482.64,SYNTHETIC
+F007,BR03,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,948,,35229.28,SYNTHETIC
+F008,BR04,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1005,,47860.20,SYNTHETIC
+F009,BR03,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1384,,31987.09,SYNTHETIC
+F010,BR04,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1443,,2288.88,SYNTHETIC
+F011,BR03,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1611,,14877.20,SYNTHETIC
+F012,BR04,duplicate_invoice,hidden,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1827,,30741.35,SYNTHETIC
+F013,BR02,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1900,,32433.62,SYNTHETIC
+F014,BR02,duplicate_invoice,hidden,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,1960,,1310.69,SYNTHETIC
+F015,BR03,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2055,,34658.13,SYNTHETIC
+F016,BR05,duplicate_invoice,subtle,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2117,,30300.46,SYNTHETIC
+F017,BR02,duplicate_invoice,hidden,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2260,,15482.60,SYNTHETIC
+F018,BR05,duplicate_invoice,hidden,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2477,,40093.71,SYNTHETIC
+F019,BR02,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2584,,3695.51,SYNTHETIC
+F020,BR01,duplicate_invoice,obvious,DUPLICATE_INVOICE,identical lines billed twice,ap_invoices,2996,,41547.08,SYNTHETIC
+F021,BR03,invoice_total_error,hidden,INVOICE_TOTAL_ERROR,"printed 2070288, lines add to 1727125",ap_invoices,84,,3431.63,SYNTHETIC
+F022,BR03,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 803493, lines add to 803436",ap_invoices,258,,0.57,SYNTHETIC
+F023,BR05,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 2746213, lines add to 2383199",ap_invoices,468,,3630.14,SYNTHETIC
+F024,BR03,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 3838919, lines add to 3838858",ap_invoices,807,,0.61,SYNTHETIC
+F025,BR02,invoice_total_error,hidden,INVOICE_TOTAL_ERROR,"printed 2159615, lines add to 1750671",ap_invoices,1372,,4089.44,SYNTHETIC
+F026,BR04,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 2199080, lines add to 2198984",ap_invoices,1496,,0.96,SYNTHETIC
+F027,BR02,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 666750, lines add to 584528",ap_invoices,1509,,822.22,SYNTHETIC
+F028,BR02,invoice_total_error,hidden,INVOICE_TOTAL_ERROR,"printed 2103920, lines add to 1910854",ap_invoices,1759,,1930.66,SYNTHETIC
+F029,BR03,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 4862034, lines add to 3817322",ap_invoices,1828,,10447.12,SYNTHETIC
+F030,BR04,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 1815044, lines add to 1467072",ap_invoices,1830,,3479.72,SYNTHETIC
+F031,BR03,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 1622036, lines add to 1621943",ap_invoices,1850,,0.93,SYNTHETIC
+F032,BR02,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 3879500, lines add to 3046357",ap_invoices,1870,,8331.43,SYNTHETIC
+F033,BR04,invoice_total_error,hidden,INVOICE_TOTAL_ERROR,"printed 3731966, lines add to 3208596",ap_invoices,1890,,5233.70,SYNTHETIC
+F034,BR03,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 3273739, lines add to 3273640",ap_invoices,1975,,0.99,SYNTHETIC
+F035,BR02,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 2195677, lines add to 1796613",ap_invoices,2194,,3990.64,SYNTHETIC
+F036,BR05,invoice_total_error,hidden,INVOICE_TOTAL_ERROR,"printed 956022, lines add to 855589",ap_invoices,2459,,1004.33,SYNTHETIC
+F037,BR03,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 1525918, lines add to 1525864",ap_invoices,2596,,0.54,SYNTHETIC
+F038,BR04,invoice_total_error,subtle,INVOICE_TOTAL_ERROR,"printed 4128916, lines add to 4128910",ap_invoices,2691,,0.06,SYNTHETIC
+F039,BR05,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 41644, lines add to 35490",ap_invoices,2857,,61.54,SYNTHETIC
+F040,BR04,invoice_total_error,obvious,INVOICE_TOTAL_ERROR,"printed 2442849, lines add to 1939536",ap_invoices,2895,,5033.13,SYNTHETIC
+F041,BR05,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2554,,14040.29,SYNTHETIC
+F042,BR05,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2195,,33347.10,SYNTHETIC
+F043,BR01,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2592,,20025.92,SYNTHETIC
+F044,BR03,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,95,,11976.38,SYNTHETIC
+F045,BR05,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2413,,19379.28,SYNTHETIC
+F046,BR01,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1833,,30683.41,SYNTHETIC
+F047,BR05,invoice_without_po,hidden,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1416,,39890.63,SYNTHETIC
+F048,BR01,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2721,,28964.51,SYNTHETIC
+F049,BR01,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1373,,4222.34,SYNTHETIC
+F050,BR05,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1988,,10770.94,SYNTHETIC
+F051,BR01,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2861,,31892.97,SYNTHETIC
+F052,BR05,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1742,,995.68,SYNTHETIC
+F053,BR03,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,687,,25301.01,SYNTHETIC
+F054,BR02,invoice_without_po,hidden,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2735,,8894.42,SYNTHETIC
+F055,BR05,invoice_without_po,obvious,INVOICE_WITHOUT_PO,no matching order,ap_invoices,2791,,19458.62,SYNTHETIC
+F056,BR03,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1530,,3231.52,SYNTHETIC
+F057,BR04,invoice_without_po,hidden,INVOICE_WITHOUT_PO,no matching order,ap_invoices,66,,20151.77,SYNTHETIC
+F058,BR03,invoice_without_po,hidden,INVOICE_WITHOUT_PO,no matching order,ap_invoices,81,,9135.28,SYNTHETIC
+F059,BR01,invoice_without_po,subtle,INVOICE_WITHOUT_PO,no matching order,ap_invoices,779,,9465.86,SYNTHETIC
+F060,BR05,invoice_without_po,hidden,INVOICE_WITHOUT_PO,no matching order,ap_invoices,1395,,56374.56,SYNTHETIC
+F061,BR02,price_overcharge,hidden,PRICE_OVERCHARGE,unit price above order,ap_invoices,45,cleaned_reference,146.05,SYNTHETIC
+F062,BR01,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,153,exact_reference,207.36,SYNTHETIC
+F063,BR03,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,318,exact_reference,72.36,SYNTHETIC
+F064,BR03,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,363,exact_reference,380.00,SYNTHETIC
+F065,BR03,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,398,exact_reference,10.78,SYNTHETIC
+F066,BR04,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,611,exact_reference,84.80,SYNTHETIC
+F067,BR04,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,883,exact_reference,660.90,SYNTHETIC
+F068,BR04,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,1130,exact_reference,365.25,SYNTHETIC
+F069,BR04,price_overcharge,hidden,PRICE_OVERCHARGE,unit price above order,ap_invoices,1134,cleaned_reference,858.00,SYNTHETIC
+F070,BR05,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,1182,exact_reference,106.92,SYNTHETIC
+F071,BR02,price_overcharge,hidden,PRICE_OVERCHARGE,unit price above order,ap_invoices,1290,same_items_and_quantities,397.83,SYNTHETIC
+F072,BR05,price_overcharge,hidden,PRICE_OVERCHARGE,unit price above order,ap_invoices,1305,same_items_and_quantities,357.00,SYNTHETIC
+F073,BR05,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,1636,exact_reference,2619.40,SYNTHETIC
+F074,BR05,price_overcharge,hidden,PRICE_OVERCHARGE,unit price above order,ap_invoices,1889,cleaned_reference,3355.74,SYNTHETIC
+F075,BR04,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,2402,exact_reference,331.20,SYNTHETIC
+F076,BR01,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,2751,exact_reference,1561.42,SYNTHETIC
+F077,BR05,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,2786,exact_reference,8353.80,SYNTHETIC
+F078,BR05,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,2913,exact_reference,41.50,SYNTHETIC
+F079,BR02,price_overcharge,subtle,PRICE_OVERCHARGE,unit price above order,ap_invoices,2962,exact_reference,238.00,SYNTHETIC
+F080,BR01,price_overcharge,obvious,PRICE_OVERCHARGE,unit price above order,ap_invoices,3026,exact_reference,241.25,SYNTHETIC
+F081,BR03,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,56,exact_reference,6730.18,SYNTHETIC
+F082,BR03,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,238,exact_reference,20841.46,SYNTHETIC
+F083,BR02,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,252,exact_reference,8799.28,SYNTHETIC
+F084,BR03,quantity_overbilled,hidden,QUANTITY_OVERBILLED,billed more than received,ap_invoices,330,same_items_and_quantities,172.94,SYNTHETIC
+F085,BR01,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,355,exact_reference,19232.50,SYNTHETIC
+F086,BR02,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,405,exact_reference,68.00,SYNTHETIC
+F087,BR04,quantity_overbilled,hidden,QUANTITY_OVERBILLED,billed more than received,ap_invoices,488,same_items_and_quantities,251.60,SYNTHETIC
+F088,BR03,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,519,exact_reference,138.38,SYNTHETIC
+F089,BR02,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,550,exact_reference,11516.37,SYNTHETIC
+F090,BR03,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,670,exact_reference,36070.36,SYNTHETIC
+F091,BR03,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,673,exact_reference,33999.70,SYNTHETIC
+F092,BR05,quantity_overbilled,hidden,QUANTITY_OVERBILLED,billed more than received,ap_invoices,721,same_items_and_quantities,777.70,SYNTHETIC
+F093,BR01,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,865,exact_reference,8848.77,SYNTHETIC
+F094,BR05,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,906,exact_reference,25167.57,SYNTHETIC
+F095,BR05,quantity_overbilled,hidden,QUANTITY_OVERBILLED,billed more than received,ap_invoices,958,cleaned_reference,244.04,SYNTHETIC
+F096,BR01,billed_not_received,hidden,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,963,cleaned_reference,33430.96,SYNTHETIC
+F097,BR05,billed_not_received,hidden,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1016,same_items_and_quantities,13548.60,SYNTHETIC
+F098,BR04,billed_not_received,hidden,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1080,same_items_and_quantities,32931.36,SYNTHETIC
+F099,BR01,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1086,exact_reference,21545.18,SYNTHETIC
+F100,BR01,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1107,exact_reference,24.16,SYNTHETIC
+F101,BR03,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1276,exact_reference,2154.24,SYNTHETIC
+F102,BR03,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1336,exact_reference,474.43,SYNTHETIC
+F103,BR01,billed_not_received,hidden,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1357,cleaned_reference,8225.56,SYNTHETIC
+F104,BR03,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1548,exact_reference,5728.34,SYNTHETIC
+F105,BR01,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1579,exact_reference,15111.90,SYNTHETIC
+F106,BR02,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1627,exact_reference,36.36,SYNTHETIC
+F107,BR03,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1684,exact_reference,82.07,SYNTHETIC
+F108,BR04,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,1755,exact_reference,6414.84,SYNTHETIC
+F109,BR03,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1895,exact_reference,15787.43,SYNTHETIC
+F110,BR03,quantity_overbilled,false_alarm,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1940,exact_reference,1277.18,SYNTHETIC
+F111,BR03,quantity_overbilled,false_alarm,QUANTITY_OVERBILLED,billed more than received,ap_invoices,1993,exact_reference,1680.50,SYNTHETIC
+F112,BR04,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,2087,exact_reference,9612.46,SYNTHETIC
+F113,BR01,billed_not_received,hidden,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,2125,cleaned_reference,12307.90,SYNTHETIC
+F114,BR03,billed_not_received,subtle,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,2138,exact_reference,6841.35,SYNTHETIC
+F115,BR05,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2151,exact_reference,74.40,SYNTHETIC
+F116,BR01,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2296,exact_reference,1421.58,SYNTHETIC
+F117,BR04,quantity_overbilled,hidden,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2327,same_items_and_quantities,167.16,SYNTHETIC
+F118,BR03,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,2395,exact_reference,41320.59,SYNTHETIC
+F119,BR01,quantity_overbilled,obvious,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2538,exact_reference,7125.00,SYNTHETIC
+F120,BR03,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2651,exact_reference,91.85,SYNTHETIC
+F121,BR02,quantity_overbilled,subtle,QUANTITY_OVERBILLED,billed more than received,ap_invoices,2797,exact_reference,76.96,SYNTHETIC
+F122,BR04,billed_not_received,obvious,BILLED_NOT_RECEIVED,billed more than received,ap_invoices,2940,exact_reference,54014.97,SYNTHETIC
+F123,BR05,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000173,,23782.55,SYNTHETIC
+F124,BR04,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000508,,32423.87,SYNTHETIC
+F125,BR02,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000585,,83510.81,SYNTHETIC
+F126,BR02,received_not_billed,hidden,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000570,,4623.59,SYNTHETIC
+F127,BR03,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000880,,36122.60,SYNTHETIC
+F128,BR05,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-000948,,2764.58,SYNTHETIC
+F129,BR01,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001166,,21556.13,SYNTHETIC
+F130,BR04,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001513,,9117.47,SYNTHETIC
+F131,BR01,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001728,,9259.20,SYNTHETIC
+F132,BR04,received_not_billed,hidden,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001806,,63550.23,SYNTHETIC
+F133,BR01,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001826,,3406.80,SYNTHETIC
+F134,BR05,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001845,,23652.62,SYNTHETIC
+F135,BR03,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-001914,,26938.68,SYNTHETIC
+F136,BR04,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002074,,1811.52,SYNTHETIC
+F137,BR05,received_not_billed,obvious,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002425,,23455.82,SYNTHETIC
+F138,BR01,received_not_billed,hidden,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002542,,8402.66,SYNTHETIC
+F139,BR02,received_not_billed,hidden,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002678,,67751.90,SYNTHETIC
+F140,BR04,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002686,,3575.12,SYNTHETIC
+F141,BR03,received_not_billed,subtle,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002711,,5514.00,SYNTHETIC
+F142,BR01,received_not_billed,hidden,RECEIVED_NOT_BILLED,"goods received, never invoiced",proc_purchase_orders,PO-002951,,27789.72,SYNTHETIC
+F143,BR04,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1417,,4144.62,SYNTHETIC
+F144,BR04,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1592,,34594.45,SYNTHETIC
+F145,BR05,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1906,,15966.51,SYNTHETIC
+F146,BR02,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2061,,2754.00,SYNTHETIC
+F147,BR02,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2405,,36757.99,SYNTHETIC
+F148,BR03,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1059,,11184.12,SYNTHETIC
+F149,BR02,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2090,,19490.23,SYNTHETIC
+F150,BR02,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2351,,43229.73,SYNTHETIC
+F151,BR04,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,968,,56711.13,SYNTHETIC
+F152,BR04,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2171,,16991.77,SYNTHETIC
+F153,BR04,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2807,,40513.50,SYNTHETIC
+F154,BR03,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,766,,42741.95,SYNTHETIC
+F155,BR04,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1119,,46641.37,SYNTHETIC
+F156,BR04,duplicate_payment,subtle,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2301,,47836.26,SYNTHETIC
+F157,BR02,duplicate_payment,obvious,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1075,,12338.12,SYNTHETIC
+F158,BR04,duplicate_payment,hidden,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1852,,17363.62,SYNTHETIC
+F159,BR04,duplicate_payment,hidden,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1761,,33406.51,SYNTHETIC
+F160,BR03,duplicate_payment,hidden,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1807,,9184.62,SYNTHETIC
+F161,BR01,duplicate_payment,hidden,DUPLICATE_PAYMENT,invoice already paid,bank_payments,1720,,7913.69,SYNTHETIC
+F162,BR01,duplicate_payment,hidden,DUPLICATE_PAYMENT,invoice already paid,bank_payments,2501,,29700.91,SYNTHETIC
+F163,BR05,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 38354, invoiced 38490",bank_payments,1537,reference_only,1.36,SYNTHETIC
+F164,BR02,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 412341, invoiced 412176",bank_payments,231,reference_only,1.65,SYNTHETIC
+F165,BR01,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 351008, invoiced 350730",bank_payments,1600,reference_only,2.78,SYNTHETIC
+F166,BR02,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 1368209, invoiced 1367891",bank_payments,999,reference_only,3.18,SYNTHETIC
+F167,BR05,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 2952881, invoiced 2952504",bank_payments,2496,reference_only,3.77,SYNTHETIC
+F168,BR04,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 1704531, invoiced 1704937",bank_payments,1974,reference_only,4.06,SYNTHETIC
+F169,BR03,payment_amount_mismatch,subtle,PAYMENT_AMOUNT_MISMATCH,"paid 3906412, invoiced 3906003",bank_payments,2383,reference_only,4.09,SYNTHETIC
+F170,BR05,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 1589651, invoiced 1791530",bank_payments,7,reference_only,2018.79,SYNTHETIC
+F171,BR04,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 2020499, invoiced 2333154",bank_payments,1383,reference_only,3126.55,SYNTHETIC
+F172,BR04,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 1441184, invoiced 999930",bank_payments,953,reference_only,4412.54,SYNTHETIC
+F173,BR02,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 1849988, invoiced 1293134",bank_payments,2222,reference_only,5568.54,SYNTHETIC
+F174,BR05,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 2102482, invoiced 2747905",bank_payments,1323,reference_only,6454.23,SYNTHETIC
+F175,BR02,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 3526219, invoiced 4327945",bank_payments,2086,reference_only,8017.26,SYNTHETIC
+F176,BR04,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 3008215, invoiced 2198261",bank_payments,1978,reference_only,8099.54,SYNTHETIC
+F177,BR01,payment_amount_mismatch,obvious,PAYMENT_AMOUNT_MISMATCH,"paid 7194238, invoiced 8259880",bank_payments,825,reference_only,10656.42,SYNTHETIC
+F178,BR04,payment_amount_mismatch,hidden,PAYMENT_AMOUNT_MISMATCH,"paid 319171, invoiced 319976",bank_payments,967,close_amount_and_date,8.05,SYNTHETIC
+F179,BR05,payment_amount_mismatch,hidden,PAYMENT_AMOUNT_MISMATCH,"paid 1240037, invoiced 1238688",bank_payments,711,close_amount_and_date,13.49,SYNTHETIC
+F180,BR03,payment_amount_mismatch,hidden,PAYMENT_AMOUNT_MISMATCH,"paid 2887300, invoiced 2885024",bank_payments,1722,close_amount_and_date,22.76,SYNTHETIC
+F181,BR03,payment_amount_mismatch,hidden,PAYMENT_AMOUNT_MISMATCH,"paid 636711, invoiced 639069",bank_payments,922,close_amount_and_date,23.58,SYNTHETIC
+F182,BR02,payment_amount_mismatch,hidden,PAYMENT_AMOUNT_MISMATCH,"paid 4460843, invoiced 4464878",bank_payments,2187,close_amount_and_date,40.35,SYNTHETIC
+F183,UNASSIGNED,payment_without_invoice,hidden,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,31,,10454.46,SYNTHETIC
+F184,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,94,,6647.37,SYNTHETIC
+F185,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,99,,14539.21,SYNTHETIC
+F186,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,153,,15579.57,SYNTHETIC
+F187,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,207,,11903.02,SYNTHETIC
+F188,UNASSIGNED,payment_without_invoice,hidden,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,208,,8525.32,SYNTHETIC
+F189,UNASSIGNED,payment_without_invoice,hidden,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,233,,1840.61,SYNTHETIC
+F190,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,805,,7996.94,SYNTHETIC
+F191,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1205,,17271.78,SYNTHETIC
+F192,UNASSIGNED,payment_without_invoice,hidden,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1206,,14376.36,SYNTHETIC
+F193,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1231,,12402.75,SYNTHETIC
+F194,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1279,,13592.02,SYNTHETIC
+F195,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1289,,15488.18,SYNTHETIC
+F196,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1396,,19856.12,SYNTHETIC
+F197,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,1506,,3660.96,SYNTHETIC
+F198,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,2131,,3554.66,SYNTHETIC
+F199,UNASSIGNED,payment_without_invoice,hidden,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,2199,,17833.41,SYNTHETIC
+F200,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,2288,,16017.97,SYNTHETIC
+F201,UNASSIGNED,payment_without_invoice,subtle,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,2477,,9488.56,SYNTHETIC
+F202,UNASSIGNED,payment_without_invoice,obvious,PAYMENT_WITHOUT_INVOICE,no invoice fits,bank_payments,2557,,7672.88,SYNTHETIC

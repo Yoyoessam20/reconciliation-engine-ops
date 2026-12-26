@@ -1,0 +1,128 @@
+# Reconciliation Engine
+
+**All data in this project is synthetic.** Every company, supplier, product and payment is invented.
+
+A Python and SQL engine that reconciles purchase orders, inventory movements, supplier invoices and bank payments across five retail branches, with a data generator and a ground-truth evaluation.
+
+## Run
+
+Requires Python with SQLite 3.37 or newer. No third-party packages.
+
+```
+python generate_data.py
+python reconcile.py
+python evaluate.py
+python -m unittest test_generator test_reconcile test_evaluate -v
+```
+
+| File | Purpose |
+|---|---|
+| `schema.sql` | Database tables |
+| `generate_data.py` | Synthetic data with 200 labeled anomalies |
+| `reconcile.py` | Matching rules and anomaly checks |
+| `evaluate.py` | Precision, recall and F1 |
+
+Output goes to `data/`: `recon.db`, `ground_truth.csv`, `findings.csv` and `evaluation.txt`. The engine never reads the ground truth.
+
+## Design
+
+The four source systems (`proc_`, `wh_`, `ap_`, `bank_`) share no foreign keys. Records link through codes and typed reference text. About 14% of correct references are mistyped or blank, so a messy link alone is not an anomaly.
+
+## Matching
+
+Rules run strictest first.
+
+| Link | Rules, in order |
+|---|---|
+| Invoice to order | exact reference, cleaned reference, same items and quantities |
+| Delivery to order line | exact reference, cleaned reference, same item and date |
+| Payment to invoice | reference and amount, amount and date, reference only, close amount and date |
+
+## Tolerance
+
+| Difference | Allowed |
+|---|---|
+| Invoice unit price vs. order | up to 1% above (cheaper is never flagged) |
+| Payment vs. invoice total | up to $1.00 either way |
+| Quantities, invoice total vs. its lines | none |
+
+## Anomalies
+
+Ten types, each with 8 obvious, 7 subtle and 5 hidden cases.
+
+| Type | Record labeled |
+|---|---|
+| `price_overcharge` | invoice |
+| `quantity_overbilled` | invoice |
+| `billed_not_received` | invoice |
+| `received_not_billed` | purchase order |
+| `invoice_without_po` | invoice |
+| `duplicate_invoice` | the later invoice |
+| `invoice_total_error` | invoice |
+| `duplicate_payment` | the later payment |
+| `payment_amount_mismatch` | payment |
+| `payment_without_invoice` | payment |
+
+**Obvious** is a large or plain error with exact references. **Subtle** is a small error or near-match. **Hidden** also has a mistyped or blank reference. For `invoice_without_po` and `payment_without_invoice`, the tiers describe how plausible the fake reference looks: unmistakably foreign, realistic, or blank.
+
+## Results (synthetic data)
+
+A finding is correct only if both its type and record match the ground truth.
+
+| Data | Planted | Found | False alarms | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| Development seed 42 | 200 | 200 | 2 | 99.0% | 100.0% | 99.5% |
+| Check seeds 101, 202, 303, 404, 505 (pooled) | 1,000 | 999 | 10 | 99.0% | 99.9% | 99.5% |
+
+On the check seeds:
+
+| Type | Precision | Recall |
+|---|---|---|
+| `quantity_overbilled` | 90.9% | 100.0% |
+| `billed_not_received` | 100.0% | 99.0% |
+| The other eight types | 100.0% | 100.0% |
+
+| Difficulty | Recall |
+|---|---|
+| Obvious | 400/400 (100.0%) |
+| Subtle | 350/350 (100.0%) |
+| Hidden | 249/250 (99.6%) |
+
+Precision is not split by difficulty, because a false alarm has no tier.
+
+## Known limits
+
+**These scores are not evidence of real-world accuracy.**
+
+- **Same author on both sides.** The matching rules were written by the author of the generator, so they fit its typo patterns and date ranges.
+- **Tuned on the development seed.** The repeat-payment window and the delivery matching order were changed after seeing test failures and early output. The check seeds were not used for tuning, but they come from the same generator.
+- **Simple transactions.** One invoice per order, one payment per invoice, no partial payments, no goods returns and a single currency.
+- **One anomaly per order.** Combined errors are not tested.
+- **Assumed thresholds.** The tolerances and date windows are chosen values, not taken from a real business.
+- **Greedy matching.** An early wrong link is never revisited.
+- **False alarms not yet traced.** All are `quantity_overbilled`; the cause is unconfirmed.
+- **Small scale.** Tested on about 3,000 orders per dataset.
+
+## Interview summary
+
+**In one line:** I built a reconciliation engine that matches orders, deliveries, invoices and payments from four unlinked sources and flags ten kinds of discrepancy, all on synthetic data.
+
+**Problem:** The four systems share no keys, and typed references can be wrong or missing. Records have to be matched before anything can be checked.
+
+**Decisions:**
+- Kept the sources separate, so matching is part of the problem.
+- Used a rule cascade rather than weighted scoring, so each link follows a stated rule.
+- Allowed small price and payment differences, so harmless variance is not flagged.
+- Planted anomalies at three difficulty levels and kept the answer key away from the engine.
+
+**Result:** 99.0% precision and 99.9% recall across 1,000 planted anomalies in five check datasets.
+
+**What I would say about that result:**
+
+> "The point for the business is to stop paying for things it shouldn't: overcharges, goods that never arrived, or the same invoice twice. Instead of checking every record by hand, a finance team gets a short list to review.
+>
+> The 99% is a baseline, not a promise. The data is synthetic, and I built both the data and the rules, so the engine already knows the kinds of mistakes to expect. Real data would be messier.
+>
+> The weak spot I measured is quantity checks: about 1 in 11 of those alerts was a false alarm. I also expect trouble with partial payments, several errors on one order, and new kinds of typos. I haven't tested those yet, so that's what I'd do next."
+
+**A problem I hit:** Small deliveries without a usable reference could take the order line belonging to a larger delivery. Offering exact-quantity matches first fixed the cases I found.

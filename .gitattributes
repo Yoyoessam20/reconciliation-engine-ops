@@ -1,0 +1,2 @@
+# Keep bytes exactly as written, so benchmark hashes match on every machine.
+* -text
