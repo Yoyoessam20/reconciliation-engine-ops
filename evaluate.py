@@ -24,7 +24,7 @@ def key(row):
     return row["anomaly_type"], row["table_name"], str(row["record_id"])
 
 
-def run_seed(seed, generator=gen.Generator):
+def run_seed(seed, generator=gen.Generator, engine=Reconciler):
     """Return (ground-truth rows, engine findings) for a freshly generated dataset."""
     with tempfile.TemporaryDirectory() as folder:
         data = generator(seed).run()
@@ -36,7 +36,7 @@ def run_seed(seed, generator=gen.Generator):
         memory = sqlite3.connect(":memory:")
         source.backup(memory)
         source.close()
-        findings = Reconciler(memory).run()    # sees the database only
+        findings = engine(memory).run()    # sees the database only
         memory.close()
 
         with truth_file.open(newline="", encoding="utf-8") as handle:
