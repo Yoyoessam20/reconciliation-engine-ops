@@ -8,6 +8,7 @@ import traceback
 import uuid
 from pathlib import Path
 
+import amounts
 import cases
 import oplog
 import reconcile
@@ -96,17 +97,22 @@ def results_hash(findings):
     return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
 
 
-def _persist(ops, run_id, snapshot, findings, started):
+def _persist(ops, run_id, snapshot, engine, findings, started):
     fingerprints = cases.Fingerprints(snapshot)
+    paid_invoice = amounts.payment_index(engine)
     ordered = sorted(findings, key=lambda f: (f["anomaly_type"], f["table_name"],
                                               str(f["record_id"]).zfill(12)))
     for sequence, finding in enumerate(ordered, 1):
         case_id = cases.find_or_create(ops, fingerprints.of(finding),
                                        finding["anomaly_type"], run_id)
-        ops.execute("INSERT INTO run_findings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        ops.execute("INSERT INTO run_findings (run_id, sequence, case_id, anomaly_type, "
+                    "table_name, record_id, related_record_id, matched_by, detail, evidence, "
+                    "branch_code, amount_cents, amount_category) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (run_id, sequence, case_id, finding["anomaly_type"], finding["table_name"],
                      str(finding["record_id"]), str(finding["related_record_id"]),
-                     finding["matched_by"], finding["detail"], evidence(snapshot, finding)))
+                     finding["matched_by"], finding["detail"], evidence(snapshot, finding),
+                     *amounts.describe(snapshot, paid_invoice, finding)))
     # Marked successful in the same transaction as its findings: both or neither.
     duration = round((time.perf_counter() - started) * 1000)
     ops.execute("""UPDATE runs SET status = 'SUCCESS', finished_at = ?, results_hash = ?,
@@ -160,7 +166,7 @@ def execute(ops, input_path, rules=DEFAULT_RULES, as_of=None):
                         (rules_hash(rules), as_of, run_id))
         findings = engine.run()
         with transaction(ops):
-            duration = _persist(ops, run_id, snapshot, findings, started)
+            duration = _persist(ops, run_id, snapshot, engine, findings, started)
         oplog.write(log, "run_succeeded", run_id=run_id, findings=len(findings),
                     rejected=len(rejections), duration_ms=duration)
     except BaseException as error:     # includes Ctrl+C

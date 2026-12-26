@@ -5,6 +5,7 @@
   python ops.py rejected RUN_ID
   python ops.py cases --status OPEN
   python ops.py show CASE-000001
+  python ops.py export                   write powerbi/cases.csv
   python ops.py status CASE-000001 INVESTIGATING --note "asked the supplier"
   python ops.py note CASE-000001 "credit note promised"
 """
@@ -14,6 +15,7 @@ import getpass
 import sys
 from pathlib import Path
 
+import case_export
 import cases
 import oplog
 import opsdb
@@ -51,6 +53,10 @@ def list_cases(db, args):
     for case_id, status, kind, seen in rows[:args.limit]:
         print(f"{case_id}  {status:14}  {kind:25}{'' if seen else '  (not in latest run)'}")
     print(f"{min(len(rows), args.limit)} of {len(rows)} cases")
+
+
+def export(db, args):
+    print(f"{case_export.export(db, args.output)} cases -> {args.output}")
 
 
 def show(db, args):
@@ -101,6 +107,8 @@ def main(arguments=None):
     sub.add_argument("--status", choices=sorted(cases.TRANSITIONS))
     sub.add_argument("--limit", type=int, default=20)
     command("show", show).add_argument("case_id")
+    command("export", export).add_argument("--output", type=Path,
+                                           default=case_export.DEFAULT_PATH)
     sub = command("status", lambda db, a: cases.set_status(db, a.case_id, a.new, a.user, a.note))
     sub.add_argument("case_id")
     sub.add_argument("new", choices=sorted(cases.TRANSITIONS))

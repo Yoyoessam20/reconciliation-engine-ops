@@ -4,25 +4,48 @@
 
 A Python and SQL engine that reconciles purchase orders, inventory movements, supplier invoices and bank payments across five retail branches, with a data generator and a ground-truth evaluation.
 
-## Run
+It is a portfolio project, inspired by production systems but **not production-ready**.
 
-Requires Python with SQLite 3.37 or newer. No third-party packages.
+## Setup
+
+1. Install Python. Tested with Python 3.14.11 and SQLite 3.50.4 on Windows; SQLite 3.37 or newer is required. Older Python versions and other systems are untested.
+2. Get the project folder and open a terminal in it.
+3. There is nothing to install: only the standard library is used.
+
+## Quick start
+
+Build the data, reconcile, score and export:
 
 ```
 python generate_data.py
 python reconcile.py
 python evaluate.py
-python -m unittest test_generator test_reconcile test_evaluate -v
+python export_powerbi.py
 ```
 
-| File | Purpose |
-|---|---|
-| `schema.sql` | Database tables |
-| `generate_data.py` | Synthetic data with 200 labeled anomalies |
-| `reconcile.py` | Matching rules and anomaly checks |
-| `evaluate.py` | Precision, recall and F1 |
+Record a run, work on a case and check health:
 
-Output goes to `data/`: `recon.db`, `ground_truth.csv`, `findings.csv` and `evaluation.txt`. The engine never reads the ground truth.
+```
+python ops.py run
+python ops.py cases --status OPEN
+python ops.py status CASE-000001 INVESTIGATING --note "asked the supplier"
+python ops.py export
+python health.py
+```
+
+Run all tests (about four minutes):
+
+```
+python -m unittest discover
+```
+
+| Output | Contents |
+|---|---|
+| `data/` | `recon.db`, `ground_truth.csv`, `findings.csv`, `evaluation.txt`. Rebuilt at will |
+| `state/` | `ops.db` and the log. History: back it up |
+| `powerbi/` | dashboard files and `cases.csv`; see [the guide](powerbi/README.md) |
+
+The engine never reads the ground truth. Full design, database tables, commands, money categories, validation and health checks are in [docs/architecture.md](docs/architecture.md). Verification results and open limitations are in [docs/final_audit.md](docs/final_audit.md).
 
 ## Rules versions
 
@@ -42,48 +65,12 @@ On synthetic holdout data with instalments, precision is 28.3% under version 1 a
 
 The nine differing expectations in `test_scenarios.py` are **proposed review cases, not frozen production rules**. Version 2 addresses four of them.
 
-## Runs and cases
+## Runs, cases and money
 
-`ops.py` records each run and turns findings into cases in `state/ops.db`. It is separate from `recon.db`, so regenerating data never touches history. It uses rules v1 unless you pass `--rules v2`.
-
-```
-python ops.py run
-python ops.py runs
-python ops.py cases --status OPEN
-python ops.py show CASE-000001
-python ops.py status CASE-000001 INVESTIGATING --note "asked the supplier"
-python ops.py note CASE-000001 "credit note promised"
-```
-
+- `ops.py` records each run in `state/ops.db`, which regenerating `recon.db` never touches. It uses rules v1 unless you pass `--rules v2`.
 - A case goes `OPEN` to `INVESTIGATING` to `RESOLVED` or `FALSE_POSITIVE`. Reopening needs a note. Nothing closes by itself.
-- A Case ID follows the record's business fields, not its row number. If those fields change, a new case is opened.
-- Run findings and case events are append-only, enforced by database triggers. This stops accidental edits, not someone with access to the file.
-- A run that raises an error is stored as `FAILED` with its details. A run whose process is killed stays `RUNNING`.
-- `state/` is not in Git. Back it up yourself.
-
-### Input validation, logs and health
-
-```
-python health.py
-python ops.py rejected RUN_ID
-```
-
-`ops.py run` leaves out records it cannot compute with, stores each one in `rejected_records` with the reason, and says so. `recon.db` is not changed.
-
-| Rejected | Kept, because it may be a real problem |
-|---|---|
-| Dates that are not real `YYYY-MM-DD` dates | Unknown or blank payee, supplier or product |
-| Amounts and quantities that are not whole numbers | Invoice total that disagrees with its lines |
-| Zero or negative payments and order or delivery quantities | Invoice with no lines |
-| Zero invoice quantities, negative unit prices | Negative invoice quantities (credit notes) |
-| Lines with no order or invoice | |
-
-- One bad line rejects its whole order or invoice.
-- Leaving a record out can cause new findings, such as a payment with no invoice. Check the rejected records before acting on findings from such a run.
-- Only `ops.py run` validates. `reconcile.py`, `evaluate.py` and the Power BI export work as before.
-- Runs recorded before validation was added show 0 rejected because nothing was checked.
-- `health.py` exits with 0 (OK), 1 (WARNING) or 2 (FAIL), and changes nothing.
-- The log is `state/ops.log.jsonl`, one JSON object per line. It is not rotated.
+- Invalid records are left out of a recorded run and listed with `python ops.py rejected RUN_ID`.
+- Money is integer cents and is labeled `overpaid`, `underpaid`, `at_risk`, `owed` or `unverified`. None of it is a confirmed loss.
 
 ## Design
 
@@ -157,12 +144,17 @@ Precision is not split by difficulty, because a false alarm has no tier.
 
 - **Same author on both sides.** The matching rules were written by the author of the generator, so they fit its typo patterns and date ranges.
 - **Tuned on the development seed.** The repeat-payment window and the delivery matching order were changed after seeing test failures and early output. The check seeds were not used for tuning, but they come from the same generator.
-- **Simple transactions.** One invoice per order, one payment per invoice, no partial payments, no goods returns and a single currency.
-- **One anomaly per order.** Combined errors are not tested.
+- **Simple transactions.** One invoice per order and a single currency. Version 1, the default, also assumes one payment per invoice and ignores returns.
+- **Mostly one anomaly per order.** Combined errors are tested only by the `combined_errors` profile.
 - **Assumed thresholds.** The tolerances and date windows are chosen values, not taken from a real business.
 - **Greedy matching.** An early wrong link is never revisited.
-- **False alarms not yet traced.** All are `quantity_overbilled`; the cause is unconfirmed.
+- **False alarms.** On the check seeds all are `quantity_overbilled`. On seed 42 the cause was a delivery without a reference linked to the wrong order; the check seeds were not traced.
 - **Small scale.** Tested on about 3,000 orders per dataset.
+- **No users or permissions.** The actor name is whatever is typed, and history can be altered by anyone who can write the file.
+- **One machine.** Concurrent use was not tested.
+- **Changed records open new cases.** Correcting a record's business fields leaves the old case behind.
+- **Instalment duplicates have no branch (rules v2).** An extra payment after instalments is exported as `UNASSIGNED`.
+- **The Power BI report itself is not included.** The guide describes how to build it and has not been checked in Power BI Desktop.
 - **Instalments without reliable references (rules v2).** They are not added up and still raise false alarms. See `docs/evaluation_log.md`.
 - **Credit notes are a temporary assumption (rules v2).** There is no credit-note table: an invoice whose line quantities are all negative is treated as one, linked to its order by reference. A credit note with a missing or mistyped reference is flagged. Credited prices are not checked.
 - **Input validation is narrow.** It catches impossible dates and numbers only, not wrong but believable values, future dates or unknown codes.
@@ -188,6 +180,6 @@ Precision is not split by difficulty, because a false alarm has no tier.
 >
 > The 99% is a baseline, not a promise. The data is synthetic, and I built both the data and the rules, so the engine already knows the kinds of mistakes to expect. Real data would be messier.
 >
-> The weak spot I measured is quantity checks: about 1 in 11 of those alerts was a false alarm. I also expect trouble with partial payments, several errors on one order, and new kinds of typos. I haven't tested those yet, so that's what I'd do next."
+> The weak spot I measured is quantity checks: about 1 in 11 of those alerts was a false alarm. I tested harder data afterwards: instalments dropped precision to 28% under the first rules, and a second rules version raised it to 80%. It's still synthetic, so the next step would be real examples."
 
 **A problem I hit:** Small deliveries without a usable reference could take the order line belonging to a larger delivery. Offering exact-quantity matches first fixed the cases I found.

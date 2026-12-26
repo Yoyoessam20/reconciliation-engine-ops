@@ -214,7 +214,7 @@ class HealthTest(OpsTestCase):
 
     def test_newer_schema_fails(self):
         runs.execute(self.ops, self.input)
-        opsdb.migrate(self.ops, opsdb.MIGRATIONS + [(2, "extra", "CREATE TABLE extra (x);")])
+        opsdb.migrate(self.ops, opsdb.MIGRATIONS + [(3, "extra", "CREATE TABLE extra (x);")])
         self.assertEqual(self.check()[0], "FAIL")
 
 

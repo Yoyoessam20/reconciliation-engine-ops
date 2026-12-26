@@ -62,12 +62,12 @@ class MigrationTest(OpsTestCase):
         names = {r[0] for r in self.rows("SELECT name FROM sqlite_master WHERE type = 'table'")}
         self.assertTrue(self.TABLES <= names)
         opsdb.migrate(self.ops)
-        self.assertEqual(self.rows("SELECT version FROM schema_migrations"), [(1,)])
+        self.assertEqual(self.rows("SELECT version FROM schema_migrations"), [(1,), (2,)])
 
     def test_upgrade_keeps_existing_data(self):
         runs.execute(self.ops, self.input)
         before = self.rows("SELECT * FROM run_findings")
-        later = opsdb.MIGRATIONS + [(2, "extra", "CREATE TABLE extra (x INTEGER);")]
+        later = opsdb.MIGRATIONS + [(3, "extra", "CREATE TABLE extra (x INTEGER);")]
         opsdb.migrate(self.ops, later)
         opsdb.migrate(self.ops, later)
         self.assertEqual(self.rows("SELECT * FROM run_findings"), before)
@@ -75,11 +75,11 @@ class MigrationTest(OpsTestCase):
             opsdb.migrate(self.ops)
 
     def test_failed_migration_leaves_nothing_behind(self):
-        broken = opsdb.MIGRATIONS + [(2, "bad", "CREATE TABLE half (x INTEGER);\nNOT SQL;\n")]
+        broken = opsdb.MIGRATIONS + [(3, "bad", "CREATE TABLE half (x INTEGER);\nNOT SQL;\n")]
         with self.assertRaises(sqlite3.OperationalError):
             opsdb.migrate(self.ops, broken)
         self.assertEqual(self.rows("SELECT name FROM sqlite_master WHERE name = 'half'"), [])
-        self.assertEqual(self.rows("SELECT version FROM schema_migrations"), [(1,)])
+        self.assertEqual(self.rows("SELECT version FROM schema_migrations"), [(1,), (2,)])
 
     def test_edited_migration_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, "edited"):

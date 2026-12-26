@@ -45,7 +45,8 @@ def _inspect(db, ops_path, now):
     applied = db.execute("SELECT max(version) FROM schema_migrations").fetchone()[0]
     expected = opsdb.MIGRATIONS[-1][0]
     if applied != expected:
-        problem("FAIL", f"schema version {applied}, this code expects {expected}")
+        hint = "; any ops.py command upgrades it" if applied < expected else ""
+        problem("FAIL", f"schema version {applied}, this code expects {expected}{hint}")
 
     counts = dict(db.execute("SELECT status, count(*) FROM runs GROUP BY status"))
     lines.append("runs: " + ", ".join(f"{counts.get(s, 0)} {s.lower()}"

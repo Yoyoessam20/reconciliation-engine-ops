@@ -3,6 +3,7 @@ data/
 
 # Run and case history: local, not in Git, back it up yourself
 state/
+powerbi/cases.csv
 
 # Local databases
 *.db

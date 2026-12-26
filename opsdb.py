@@ -110,8 +110,16 @@ BEGIN SELECT RAISE(ABORT, 'cases are permanent'); END;
 """ + "".join(map(_append_only, ("case_events", "run_findings", "rejected_records"))) + "".join(
     map(_only_while_running, ("run_findings", "rejected_records")))
 
+# Added columns are NULL for findings recorded earlier: history is not rewritten.
+AMOUNTS = """
+ALTER TABLE run_findings ADD COLUMN branch_code TEXT;
+ALTER TABLE run_findings ADD COLUMN amount_cents INTEGER;
+ALTER TABLE run_findings ADD COLUMN amount_category TEXT
+    CHECK (amount_category IN ('overpaid', 'underpaid', 'at_risk', 'owed', 'unverified'));
+"""
+
 # Never edit a released migration: add a new one.
-MIGRATIONS = [(1, "initial", INITIAL)]
+MIGRATIONS = [(1, "initial", INITIAL), (2, "amounts", AMOUNTS)]
 
 
 def now():
