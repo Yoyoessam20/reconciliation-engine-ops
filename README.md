@@ -142,6 +142,7 @@ Precision is not split by difficulty, because a false alarm has no tier.
 - **Small scale.** Tested on about 3,000 orders per dataset.
 - **Instalments without reliable references (rules v2).** They are not added up and still raise false alarms. See `docs/evaluation_log.md`.
 - **Credit notes are a temporary assumption (rules v2).** There is no credit-note table: an invoice whose line quantities are all negative is treated as one, linked to its order by reference. A credit note with a missing or mistyped reference is flagged. Credited prices are not checked.
+- **No input validation yet.** Invalid source records are not checked or set aside, so `rejected_records` stays empty and a run's `rejected_count` of 0 means "not checked", not "all records valid".
 - **Some holdout data is no longer unseen.** See `docs/evaluation_log.md`.
 
 ## Interview summary
