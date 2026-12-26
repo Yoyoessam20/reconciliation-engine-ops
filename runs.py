@@ -9,12 +9,16 @@ import uuid
 from pathlib import Path
 
 import cases
+import oplog
 import reconcile
 import rules_v2
+import validation
 from opsdb import now, transaction
 
 DEFAULT_RULES = "v1"    # switching the default needs explicit approval
-RULE_FILES = {"v1": ["reconcile.py"], "v2": ["reconcile.py", "rules_v2.py"]}
+# Everything that can change a result, validation included.
+RULE_FILES = {"v1": ["validation.py", "reconcile.py"],
+              "v2": ["validation.py", "reconcile.py", "rules_v2.py"]}
 
 
 def table_hash(db):
@@ -104,11 +108,27 @@ def _persist(ops, run_id, snapshot, findings, started):
                      str(finding["record_id"]), str(finding["related_record_id"]),
                      finding["matched_by"], finding["detail"], evidence(snapshot, finding)))
     # Marked successful in the same transaction as its findings: both or neither.
-    ops.execute("""UPDATE runs SET status = 'SUCCESS', finished_at = ?, input_hash = ?,
-                   results_hash = ?, records_processed = ?, findings_count = ?,
-                   rejected_count = 0, duration_ms = ? WHERE run_id = ?""",
-                (now(), table_hash(snapshot), results_hash(findings), count_records(snapshot),
-                 len(findings), round((time.perf_counter() - started) * 1000), run_id))
+    duration = round((time.perf_counter() - started) * 1000)
+    ops.execute("""UPDATE runs SET status = 'SUCCESS', finished_at = ?, results_hash = ?,
+                   findings_count = ?, duration_ms = ? WHERE run_id = ?""",
+                (now(), results_hash(findings), len(findings), duration, run_id))
+    return duration
+
+
+def _validate(ops, run_id, snapshot):
+    """Saved before matching starts, so a run that fails later still shows them."""
+    # Hash and count what was read, before anything is set aside.
+    input_hash, records = table_hash(snapshot), count_records(snapshot)
+    rejections = validation.validate(snapshot)
+    with transaction(ops):
+        ops.executemany(
+            "INSERT INTO rejected_records (run_id, table_name, record_id, reason, payload) "
+            "VALUES (?, ?, ?, ?, ?)",
+            [(run_id, r["table_name"], r["record_id"], r["reason"], r["payload"])
+             for r in rejections])
+        ops.execute("UPDATE runs SET input_hash = ?, records_processed = ?, rejected_count = ? "
+                    "WHERE run_id = ?", (input_hash, records, len(rejections), run_id))
+    return rejections
 
 
 def execute(ops, input_path, rules=DEFAULT_RULES, as_of=None):
@@ -116,12 +136,20 @@ def execute(ops, input_path, rules=DEFAULT_RULES, as_of=None):
     if rules not in RULE_FILES:
         raise ValueError(f"unknown rules version {rules}")
     run_id, started = uuid.uuid4().hex, time.perf_counter()
+    log = oplog.path_for(ops.execute("PRAGMA database_list").fetchone()[2])
     with transaction(ops):
         ops.execute("INSERT INTO runs (run_id, started_at, status, rules_version, input_path) "
                     "VALUES (?, ?, 'RUNNING', ?, ?)", (run_id, now(), rules, str(input_path)))
+    oplog.write(log, "run_started", run_id=run_id, rules=rules, input=str(input_path))
     snapshot = None
     try:
         snapshot = load_snapshot(input_path)
+        rejections = _validate(ops, run_id, snapshot)
+        if rejections:
+            oplog.write(log, "records_rejected", "WARNING", run_id=run_id,
+                        count=len(rejections),
+                        examples=[f"{r['table_name']} {r['record_id']}: {r['reason']}"
+                                  for r in rejections[:5]])
         if rules == "v2":
             engine = rules_v2.ReconcilerV2(snapshot, as_of=as_of)
             as_of = engine.as_of
@@ -132,7 +160,9 @@ def execute(ops, input_path, rules=DEFAULT_RULES, as_of=None):
                         (rules_hash(rules), as_of, run_id))
         findings = engine.run()
         with transaction(ops):
-            _persist(ops, run_id, snapshot, findings, started)
+            duration = _persist(ops, run_id, snapshot, findings, started)
+        oplog.write(log, "run_succeeded", run_id=run_id, findings=len(findings),
+                    rejected=len(rejections), duration_ms=duration)
     except BaseException as error:     # includes Ctrl+C
         with transaction(ops):
             ops.execute("""UPDATE runs SET status = 'FAILED', finished_at = ?, duration_ms = ?,
@@ -140,6 +170,8 @@ def execute(ops, input_path, rules=DEFAULT_RULES, as_of=None):
                            WHERE run_id = ?""",
                         (now(), round((time.perf_counter() - started) * 1000),
                          type(error).__name__, str(error), traceback.format_exc(), run_id))
+        oplog.write(log, "run_failed", "ERROR", run_id=run_id,
+                    error_type=type(error).__name__, error=str(error))
         raise
     finally:
         if snapshot:

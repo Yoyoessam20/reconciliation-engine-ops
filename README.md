@@ -60,7 +60,30 @@ python ops.py note CASE-000001 "credit note promised"
 - Run findings and case events are append-only, enforced by database triggers. This stops accidental edits, not someone with access to the file.
 - A run that raises an error is stored as `FAILED` with its details. A run whose process is killed stays `RUNNING`.
 - `state/` is not in Git. Back it up yourself.
-- The `rejected_records` table exists but stays empty until input validation is built.
+
+### Input validation, logs and health
+
+```
+python health.py
+python ops.py rejected RUN_ID
+```
+
+`ops.py run` leaves out records it cannot compute with, stores each one in `rejected_records` with the reason, and says so. `recon.db` is not changed.
+
+| Rejected | Kept, because it may be a real problem |
+|---|---|
+| Dates that are not real `YYYY-MM-DD` dates | Unknown or blank payee, supplier or product |
+| Amounts and quantities that are not whole numbers | Invoice total that disagrees with its lines |
+| Zero or negative payments and order or delivery quantities | Invoice with no lines |
+| Zero invoice quantities, negative unit prices | Negative invoice quantities (credit notes) |
+| Lines with no order or invoice | |
+
+- One bad line rejects its whole order or invoice.
+- Leaving a record out can cause new findings, such as a payment with no invoice. Check the rejected records before acting on findings from such a run.
+- Only `ops.py run` validates. `reconcile.py`, `evaluate.py` and the Power BI export work as before.
+- Runs recorded before validation was added show 0 rejected because nothing was checked.
+- `health.py` exits with 0 (OK), 1 (WARNING) or 2 (FAIL), and changes nothing.
+- The log is `state/ops.log.jsonl`, one JSON object per line. It is not rotated.
 
 ## Design
 
@@ -142,7 +165,7 @@ Precision is not split by difficulty, because a false alarm has no tier.
 - **Small scale.** Tested on about 3,000 orders per dataset.
 - **Instalments without reliable references (rules v2).** They are not added up and still raise false alarms. See `docs/evaluation_log.md`.
 - **Credit notes are a temporary assumption (rules v2).** There is no credit-note table: an invoice whose line quantities are all negative is treated as one, linked to its order by reference. A credit note with a missing or mistyped reference is flagged. Credited prices are not checked.
-- **No input validation yet.** Invalid source records are not checked or set aside, so `rejected_records` stays empty and a run's `rejected_count` of 0 means "not checked", not "all records valid".
+- **Input validation is narrow.** It catches impossible dates and numbers only, not wrong but believable values, future dates or unknown codes.
 - **Some holdout data is no longer unseen.** See `docs/evaluation_log.md`.
 
 ## Interview summary

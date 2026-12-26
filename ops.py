@@ -2,6 +2,7 @@
 
   python ops.py run                      reconcile data/recon.db (rules v1)
   python ops.py runs
+  python ops.py rejected RUN_ID
   python ops.py cases --status OPEN
   python ops.py show CASE-000001
   python ops.py status CASE-000001 INVESTIGATING --note "asked the supplier"
@@ -14,6 +15,7 @@ import sys
 from pathlib import Path
 
 import cases
+import oplog
 import opsdb
 import runs
 
@@ -26,6 +28,16 @@ def list_runs(db, _):
         run_id, started, status, rules, count, duration, error = row
         print(f"{run_id}  {started[:19]}  {status:7}  {rules}  findings={count}  "
               f"ms={duration}{'  error=' + error if error else ''}")
+
+
+def list_rejected(db, args):
+    if not db.execute("SELECT 1 FROM runs WHERE run_id = ?", (args.run_id,)).fetchone():
+        raise ValueError(f"unknown run {args.run_id}")
+    rows = db.execute("SELECT table_name, record_id, reason FROM rejected_records "
+                      "WHERE run_id = ? ORDER BY rejection_id", (args.run_id,)).fetchall()
+    for table, record_id, reason in rows:
+        print(f"{table:22} {record_id:14} {reason}")
+    print(f"{len(rows)} rejected records")
 
 
 def list_cases(db, args):
@@ -61,8 +73,12 @@ def show(db, args):
 
 def run(db, args):
     run_id = runs.execute(db, args.input, args.rules)
-    count = db.execute("SELECT findings_count FROM runs WHERE run_id = ?", (run_id,)).fetchone()[0]
+    count, rejected = db.execute(
+        "SELECT findings_count, rejected_count FROM runs WHERE run_id = ?", (run_id,)).fetchone()
     print(f"run {run_id} succeeded: {count} findings (rules {args.rules})")
+    if rejected:
+        print(f"WARNING: {rejected} invalid records were left out, so findings are incomplete. "
+              f"See: python ops.py rejected {run_id}")
 
 
 def main(arguments=None):
@@ -80,6 +96,7 @@ def main(arguments=None):
     sub.add_argument("--input", default=HERE / "data" / "recon.db", type=Path)
     sub.add_argument("--rules", choices=sorted(runs.RULE_FILES), default=runs.DEFAULT_RULES)
     command("runs", list_runs)
+    command("rejected", list_rejected).add_argument("run_id")
     sub = command("cases", list_cases)
     sub.add_argument("--status", choices=sorted(cases.TRANSITIONS))
     sub.add_argument("--limit", type=int, default=20)
@@ -98,6 +115,8 @@ def main(arguments=None):
         with contextlib.closing(opsdb.connect(args.ops)) as db:
             args.function(db, args)
     except Exception as error:
+        oplog.write(oplog.path_for(args.ops), "command_failed", "ERROR",
+                    error_type=type(error).__name__, error=str(error))
         sys.exit(f"error: {type(error).__name__}: {error}")
 
 
