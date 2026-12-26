@@ -45,6 +45,8 @@ python -m unittest discover
 | `state/` | `ops.db` and the log. History: back it up |
 | `powerbi/` | dashboard files and `cases.csv`; see [the guide](powerbi/README.md) |
 
+**The CSV files committed in `powerbi/` are synthetic sample outputs.** They were generated from the default synthetic dataset so the dashboard can be built without running the pipeline. They are not real business data, and `python export_powerbi.py` overwrites them.
+
 The engine never reads the ground truth. Full design, database tables, commands, money categories, validation and health checks are in [docs/architecture.md](docs/architecture.md). Verification results and open limitations are in [docs/final_audit.md](docs/final_audit.md).
 
 ## Rules versions

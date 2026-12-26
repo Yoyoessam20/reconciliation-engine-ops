@@ -67,4 +67,4 @@ These are not losses and are not meant to be added together.
 - The synthetic generator uses rounding of decimal factors to create prices. Matching and exports use integer cents.
 
 **Delivery**
-- All work is on the local branch `feat/ops-layer`. It is not merged or pushed anywhere.
+- The work is merged into the local branch `main`. It is not pushed: no remote repository is configured.
