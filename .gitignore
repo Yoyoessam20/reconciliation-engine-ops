@@ -3,12 +3,17 @@ data/
 
 # Run and case history: local, not in Git, back it up yourself
 state/
-powerbi/cases.csv
+# The log and export can be written elsewhere with --ops and --output
+ops.log.jsonl
+cases.csv
 
 # Local databases
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 *.sqlite
+*.sqlite3
 
 # Python and temp files
 __pycache__/
@@ -20,5 +25,6 @@ __pycache__/
 
 # Secrets
 .env
+.env.*
 
 # powerbi/*.csv is kept on purpose: small, synthetic, and needed for the dashboard
